@@ -7,6 +7,7 @@
     --muted: #9aa3c0;
     --accent: #bb9af7;
     --border: #2f334d;
+    --scroll-thumb: #3b4261;
     --font-sans:
         ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
         "Helvetica Neue", Arial, sans-serif;
@@ -393,7 +394,7 @@ a.tag:hover {
 /* Code block scrollbars */
 pre.chroma {
     scrollbar-width: thin; /* Firefox, Chromium 121+ */
-    scrollbar-color: #3b4261 transparent; /* thumb, track */
+    scrollbar-color: var(--scroll-thumb) transparent; /* thumb, track */
 }
 
 pre.chroma::-webkit-scrollbar {
@@ -406,10 +407,40 @@ pre.chroma::-webkit-scrollbar-track {
 }
 
 pre.chroma::-webkit-scrollbar-thumb {
-    background: #3b4261;
+    background: var(--scroll-thumb);
     border-radius: 4px;
 }
 
 pre.chroma::-webkit-scrollbar-thumb:hover {
     background: var(--muted);
+}
+
+/* Page scrollbar - matches the Tokyo Night palette */
+html {
+    scrollbar-width: thin; /* Firefox, Chromium 121+ */
+    scrollbar-color: var(--scroll-thumb) var(--bg); /* thumb, track */
+}
+
+html::-webkit-scrollbar {
+    /* older Safari/Chromium */
+    width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+html::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border: 2px solid var(--bg);
+    border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+    border-color: var(--bg);
+}
+
+html::-webkit-scrollbar-corner {
+    background: var(--bg);
 }
